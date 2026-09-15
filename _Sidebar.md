@@ -8,6 +8,7 @@
 - [Операции обработки](Processing-Operations)
 - [Молекулярная привязка](Molecular-Anchoring)
 - [Сессии и хранение](Sessions-Persistence)
+- [Экспорт/импорт сессий](Session-Export-Import)
 - [Архитектура](Architecture)
 - [Разработка](Development)
 - [Деплой](Deployment)
