@@ -7,10 +7,12 @@
 Сессия — это именованный снимок всего рабочего пространства:
 
 - список открытых файлов (с именами, размерами, выделением и полными данными профилей);
-- все открытые окна (геометрия, z-order, свёрнутость/развёрнутость, состояние вида графика: тип шкалы `linear`/`log`, выбор каналов);
-- настройки: `zenithAngle`, `molecularState` (метеоданные + окно привязки), `savedChannelSelection`, ширина левой панели.
+- все открытые окна (геометрия, z-order, свёрнутость/развёрнутость, состояние вида графика: выбор каналов и шкала `linear`/`log` — поля `view.channelStates` и `view.yScale`);
+- настройки: `zenithAngle`, `molecularState` (метеоданные + окно привязки), `savedChannelSelection`, `savedYScale`, ширина левой панели.
 
 Сохранение — **только по команде пользователя** (кнопка «Сохранить» или **⌘S** / **Ctrl+S**).
+
+Шкала оси Y графика сохраняется двумя путями: переключение **«Лог. по Y» / «Лин. по Y»** пишется в `view.yScale` конкретного окна, а кнопка **«Запомнить»** запоминает выбор каналов вместе с масштабом глобально (`savedChannelSelection`, `savedYScale`) — новые графики открываются с этим же выбором каналов и масштабом.
 
 ## Устройство IndexedDB
 
@@ -47,9 +49,10 @@
   schemaVersion: 1,
   savedAt, appVersion,
   ui:      { leftPanelPercent },
-  settings:{ zenithAngle, molecular, savedChannelSelection },
+  settings:{ zenithAngle, molecular, savedChannelSelection, savedYScale },
   files:   [ { id, name, size, selected, lf /* LicelFile */ } ],
-  windows: [ { id, title, x, y, width, height, z, collapsed, maximized, view, payload } ]
+  windows: [ { id, title, x, y, width, height, z, collapsed, maximized,
+              view: { channelStates, yScale }, payload } ]
 }
 ```
 
